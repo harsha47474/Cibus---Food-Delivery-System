@@ -49,5 +49,43 @@ const signup = async (req, res) => {
     } catch (error) {
         res.status(500).json({ message: "Internal server error" });
     }
-
 }
+
+
+const signin = async (req, res) => {
+    try{
+        // 1. same as the above function 
+        // 2. fetch email and password from req.body
+        // 3. check if the user exists or not
+        // 4. if user exists, compare the password with the hashed password in the database
+        // 5. if password matches, create a token and store it in cookie
+        // 6. return the success response with the user data
+        const {email, password} = req.body;
+
+        const existingUser = await User.findOne({ email });
+
+        if (!existingUser) {
+            return res.status(400).json({ message: "User does not exist" });
+        }
+
+        const isPasswordValid = await bcrypt.compare(password, existingUser.password);
+
+        if (!isPasswordValid) {
+            return res.status(400).json({ message: "Invalid password" });
+        }
+
+        const token = generateToken(existingUser._id, existingUser.role);
+
+        res.cookie("token", token, {
+            secure: false, // set to true in production
+            httpOnly: true,
+            maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+            sameSite: "strict"
+        })
+
+        res.status(201).json({ message: "User signed in successfully", user: existingUser });
+    } catch(error){
+        res.status(500).json({ message: "Internal server error" })
+    }
+}
+
