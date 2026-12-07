@@ -88,6 +88,14 @@ export default function Signin() {
               </div>
             </div>
           </div>
+          <div className="text-sm text-right">
+            <a
+              onClick={() => navigate("/forgot-password")}
+              className="font-medium text-(--primary-color) hover:underline"
+            >
+              Forgot password
+            </a>
+          </div>
 
           {/* SUbmit button */}
           <button
