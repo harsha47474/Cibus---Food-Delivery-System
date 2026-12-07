@@ -1,3 +1,3 @@
 export default function Signin() {
-    return <>Signin page</>
+  return <>Singin page</>
 }
