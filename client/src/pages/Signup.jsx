@@ -27,14 +27,14 @@ export default function Signup() {
           fullName,
           email,
           password,
-          phone,
+          mobile: phone,
           role,
         },
         { withCredentials: true },
       );
       console.log(result);
     } catch (error) {
-      console.log(error);
+      console.log(error.response.data.message);
     }
   };
 
