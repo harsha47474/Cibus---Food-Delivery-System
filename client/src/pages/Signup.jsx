@@ -43,7 +43,7 @@ export default function Signup() {
       <div className="w-full max-w-95 rounded-[10px] border border-(--border-color) bg-(--card-color) px-7 py-8">
         <div className="mb-6">
           <h1 className="text-xl font-bold text-(--primary-color)">Cibus</h1>
-          <h1 className="text-xl font-semibold tracking-tight text-(--fg-color)">
+          <h1 className="text-xl font-semibold tracking-tight text-(--fg-color)/60">
             Create an account
           </h1>
           <p className="mt-1.5 text-sm text-(--fg-color)/65">
