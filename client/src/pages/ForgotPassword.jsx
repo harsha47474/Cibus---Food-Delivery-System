@@ -10,6 +10,7 @@ export default function ForgotPassword() {
   const [otp, setOtp] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [err, setErr] = useState("");
 
   // function to handle send otp function
   const handleSendOtp = async () => {
@@ -19,10 +20,10 @@ export default function ForgotPassword() {
         { email },
         { withCredentials: true },
       );
-
+      setErr("");
       console.log(result);
     } catch (error) {
-      console.log(error);
+      setErr(error.response?.data?.message);
     }
   };
 
@@ -34,10 +35,10 @@ export default function ForgotPassword() {
         { email, otp },
         { withCredentials: true },
       );
-
+      setErr("");
       console.log(result);
     } catch (error) {
-      console.log(error);
+      setErr(error.response?.data?.message);
     }
   };
 
@@ -53,7 +54,7 @@ export default function ForgotPassword() {
       console.log(result);
       navigate("/signin");
     } catch (error) {
-      console.log(error);
+      setErr(error.response?.data?.message);
     }
   };
 
@@ -179,6 +180,7 @@ export default function ForgotPassword() {
             Go back
           </button>
         )}
+        {err & <p className="text-red-500 text-sm">{err}</p>}
       </div>
     </div>
   );

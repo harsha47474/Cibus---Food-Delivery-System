@@ -4,6 +4,9 @@ import { FcGoogle } from "react-icons/fc";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { serverUrl } from "../App";
+import { auth } from "../../utils/firebase";
+import { signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+import { ClipLoader } from "react-spinners";
 
 // main function
 export default function Signin() {
@@ -13,8 +16,13 @@ export default function Signin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [err, setErr] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSignIn = async () => {
+  const handleSignIn = async (e) => {
+    e.preventDefault();
+    setErr("");
+    setLoading(true);
     try {
       const result = await axios.post(
         `${serverUrl}/api/auth/signin`,
@@ -26,7 +34,31 @@ export default function Signin() {
       );
       console.log(result);
     } catch (error) {
-      console.log(error.response.data.message);
+      setErr(error.response?.data?.message || "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleAuth = async () => {
+    setErr("");
+    try {
+      const provider = new GoogleAuthProvider();
+      const result = await signInWithPopup(auth, provider);
+      const { data } = await axios.post(
+        `${serverUrl}/api/auth/google-auth`,
+        {
+          email: result.user.email,
+        },
+        { withCredentials: true },
+      );
+      console.log(data);
+    } catch (error) {
+      setErr(
+        error.response?.data?.message ||
+          error.message ||
+          "Google sign in failed",
+      );
     }
   };
 
@@ -43,7 +75,7 @@ export default function Signin() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-4">
+        <form onSubmit={handleSignIn} className="flex flex-col gap-4">
           {/* Email */}
           <div className="flex flex-col gap-1.5">
             <label
@@ -55,6 +87,7 @@ export default function Signin() {
             <input
               id="email"
               type="email"
+              required
               onChange={(e) => {
                 setEmail(e.target.value);
               }}
@@ -75,8 +108,8 @@ export default function Signin() {
               <input
                 id="password"
                 type={showPassword ? "text" : "password"}
-                onChange={(e) => setPassword(e.target.value)}
                 required
+                onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 className="w-full rounded-md border border-(--border-color) bg-(--muted-color) px-3 py-2.5 text-sm text-(--fg-color) outline-none transition-colors focus:border-(--primary-color) focus:bg-(--card-color)"
               />
@@ -97,24 +130,28 @@ export default function Signin() {
             </a>
           </div>
 
-          {/* SUbmit button */}
+          {/* Submit button */}
           <button
             type="submit"
-            className="mt-1.5 w-full cursor-pointer rounded-md bg-(--primary-color) px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-(--primary-hover)"
-            onClick={handleSignIn}
+            disabled={loading}
+            className="mt-1.5 w-full cursor-pointer flex items-center justify-center gap-2 rounded-md bg-(--primary-color) px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-(--primary-hover)"
           >
-            Sign In
+            {loading ? <ClipLoader color="#fff" size={20} /> : "Sign In"}
           </button>
+          {err && <p className="text-red-500 text-sm">{err}</p>}
 
           {/* Google sign up button */}
           <button
             type="button"
+            onClick={() => {
+              handleGoogleAuth();
+            }}
             className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-md border border-(--border-color) bg-white px-4 py-2.5 text-sm font-medium text-(--fg-color) transition-colors hover:bg-gray-50"
           >
             <FcGoogle className="text-xl" />
             <span>Sign in with Google</span>
           </button>
-        </div>
+        </form>
 
         <p className="mt-5 text-center text-[13px] text-(--fg-color)/75">
           Don't have an account?{" "}

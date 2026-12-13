@@ -6,6 +6,9 @@ import { FcGoogle } from "react-icons/fc";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { serverUrl } from "../App";
+import { auth } from "../../utils/firebase";
+import { signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+import { ClipLoader } from "react-spinners";
 
 // main function
 export default function Signup() {
@@ -18,8 +21,13 @@ export default function Signup() {
   const [phone, setPhone] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState("user");
+  const [err, setErr] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSignUp = async () => {
+  const handleSignUp = async (e) => {
+    e.preventDefault();
+    setErr("");
+    setLoading(true);
     try {
       const result = await axios.post(
         `${serverUrl}/api/auth/signup`,
@@ -34,7 +42,43 @@ export default function Signup() {
       );
       console.log(result);
     } catch (error) {
-      console.log(error.response.data.message);
+      setErr(error.response?.data?.message || "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // google auth
+  const handleGoogleAuth = async () => {
+    setLoading(true);
+    setErr("");
+    if (phone.trim().length < 10) {
+      setLoading(false);
+      return setErr("Mobile Number is required for google signup");
+    }
+
+    try {
+      const provider = new GoogleAuthProvider();
+      const result = await signInWithPopup(auth, provider);
+      const { data } = await axios.post(
+        `${serverUrl}/api/auth/google-auth`,
+        {
+          fullName: result.user.displayName,
+          email: result.user.email,
+          role,
+          phone,
+        },
+        { withCredentials: true },
+      );
+      console.log(data);
+    } catch (error) {
+      setErr(
+        error.response?.data?.message ||
+          error.message ||
+          "Google sign up failed",
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -51,7 +95,7 @@ export default function Signup() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-4">
+        <form onSubmit={handleSignUp} className="flex flex-col gap-4">
           {/* Full name */}
           <div className="flex flex-col gap-1.5">
             <label
@@ -64,6 +108,7 @@ export default function Signup() {
               id="name"
               type="text"
               placeholder="Enter your full name"
+              required
               onChange={(e) => {
                 setFUllName(e.target.value);
               }}
@@ -85,6 +130,7 @@ export default function Signup() {
               onChange={(e) => {
                 setEmail(e.target.value);
               }}
+              required
               placeholder="you@example.com"
               className="w-full rounded-md border border-(--border-color) bg-(--muted-color) px-3 py-2.5 text-sm text-(--fg-color) outline-none transition-colors focus:border-(--primary-color) focus:bg-(--card-color)"
             />
@@ -165,21 +211,23 @@ export default function Signup() {
           {/* SUbmit button */}
           <button
             type="submit"
-            className="mt-1.5 w-full cursor-pointer rounded-md bg-(--primary-color) px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-(--primary-hover)"
-            onClick={handleSignUp}
+            disabled={loading}
+            className="mt-1.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-(--primary-color) px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-(--primary-hover)"
           >
-            Sign up
+            {loading ? <ClipLoader color="#fff" size={20} /> : "Sign Up"}
           </button>
+          {err && <p className="text-red-500 text-sm">{err}</p>}
 
           {/* Google sign up button */}
           <button
             type="button"
+            onClick={handleGoogleAuth}
             className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-md border border-(--border-color) bg-white px-4 py-2.5 text-sm font-medium text-(--fg-color) transition-colors hover:bg-gray-50"
           >
             <FcGoogle className="text-xl" />
             <span>Sign up with Google</span>
           </button>
-        </div>
+        </form>
 
         <p className="mt-5 text-center text-[13px] text-(--fg-color)/75">
           Already have an account?{" "}
