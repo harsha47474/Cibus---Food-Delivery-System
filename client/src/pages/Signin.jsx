@@ -7,10 +7,13 @@ import { serverUrl } from "../App";
 import { auth } from "../../utils/firebase";
 import { signInWithPopup, GoogleAuthProvider } from "firebase/auth";
 import { ClipLoader } from "react-spinners";
+import { useDispatch } from "react-redux";
+import { setUserData } from "../redux/userSlice";
 
 // main function
 export default function Signin() {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   //tracking the states of fields
   const [email, setEmail] = useState("");
@@ -32,7 +35,7 @@ export default function Signin() {
         },
         { withCredentials: true },
       );
-      console.log(result);
+      dispatch(setUserData(result.data));
     } catch (error) {
       setErr(error.response?.data?.message || "Something went wrong");
     } finally {
@@ -52,7 +55,7 @@ export default function Signin() {
         },
         { withCredentials: true },
       );
-      console.log(data);
+      dispatch(setUserData(data));
     } catch (error) {
       setErr(
         error.response?.data?.message ||
