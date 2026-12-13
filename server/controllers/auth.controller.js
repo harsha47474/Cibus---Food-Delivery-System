@@ -110,7 +110,6 @@ export const signout = async (req, res) => {
   }
 };
 
-
 // Reset otp controllers goes here
 
 export const sendOtp = async (req, res) => {
@@ -163,7 +162,8 @@ export const resetPassword = async (req, res) => {
 
     if (!email || typeof password !== "string" || password.length < 8) {
       return res.status(400).json({
-        message: "Valid email and a password of at least 8 characters are required",
+        message:
+          "Valid email and a password of at least 8 characters are required",
       });
     }
 
@@ -171,7 +171,9 @@ export const resetPassword = async (req, res) => {
     const user = await User.findOne({ email: normalizedEmail });
 
     if (!user || !user.isOtpVerified) {
-      return res.status(400).json({ message: "Invalid or unverified reset request" });
+      return res
+        .status(400)
+        .json({ message: "Invalid or unverified reset request" });
     }
 
     const hashedPassword = await bcrypt.hash(password, 12);
@@ -184,5 +186,44 @@ export const resetPassword = async (req, res) => {
     return res
       .status(500)
       .json({ message: `Internal Server Error: ${error.message}` });
+  }
+};
+
+// google authentication controllers
+
+export const googleAuth = async (req, res) => {
+  //1. check if the user exists or not
+  //2. if the user does not exist then only create a new user
+  //3. create a token like the other functions
+  //4. pass the token to cookie
+  try {
+    const { fullName, email, phone, role } = req.body;
+
+    const user = await User.findOne({ email });
+
+    if (!user) {
+      const user = await User.create({
+        fullName,
+        email,
+        mobile: phone,
+        role,
+      });
+    }
+
+    const token = generateToken(user._id, user.role);
+
+    res.cookie("token", token, {
+      secure: false, // set to true in production
+      httpOnly: true,
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+      sameSite: "strict",
+    });
+
+    return res.status(200).json({ message: "User created successfully" });
+  } catch (error) {
+    return (
+      res.status(500),
+      json({ message: `Internal Error ${error.message}` })
+    );
   }
 };
