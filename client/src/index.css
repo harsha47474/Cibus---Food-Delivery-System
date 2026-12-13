@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+:root {
+  --primary-color: #15803D;
+  --primary-hover: #166534;
+  --bg-color: #F7F9F5;
+  --border-color: #DCE7D9;
+  --fg-color: #1C1917;
+  --card-color: #FFFFFF;
+  --muted-color: #F0F4ED;
+}

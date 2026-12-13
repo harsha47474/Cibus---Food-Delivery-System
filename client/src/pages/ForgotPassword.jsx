@@ -1,26 +1,88 @@
 import React, { useState } from "react";
+import { serverUrl } from "../App";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 export default function ForgotPassword() {
+  const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
+  // function to handle send otp function
+  const handleSendOtp = async () => {
+    try {
+      const result = await axios.post(
+        `${serverUrl}/api/auth/send-otp`,
+        { email },
+        { withCredentials: true },
+      );
+
+      console.log(result);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  // function to verify otp
+  const handleVerifyOtp = async () => {
+    try {
+      const result = await axios.post(
+        `${serverUrl}/api/auth/verify-otp`,
+        { email, otp },
+        { withCredentials: true },
+      );
+
+      console.log(result);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  // function to reset the password
+  const handleResetPassword = async () => {
+    try {
+      const result = await axios.post(
+        `${serverUrl}/api/auth/reset-password`,
+        { email, password },
+        { withCredentials: true },
+      );
+
+      console.log(result);
+      navigate("/signin");
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (step < 3) {
+    if (step == 1) {
+      handleSendOtp();
       setStep(step + 1);
       return;
     }
 
-    if (password !== confirmPassword) {
-      alert("Passwords do not match");
+    if (step == 2) {
+      handleVerifyOtp();
+      setStep(step + 1);
       return;
     }
 
-    console.log("Reset password");
+    if (step == 3) {
+      if (password !== confirmPassword) {
+        alert("Passwords do not match");
+        return;
+      }
+      handleResetPassword();
+      setStep(step + 1);
+
+      console.log("Reset password");
+      return;
+    }
   };
 
   return (
@@ -100,6 +162,7 @@ export default function ForgotPassword() {
           <button
             type="submit"
             className="w-full rounded-md bg-(--primary-color) px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-(--primary-hover)"
+            onClick={handleSubmit}
           >
             {step === 1 && "Send OTP"}
             {step === 2 && "Verify OTP"}
