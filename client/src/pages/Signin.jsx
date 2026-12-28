@@ -35,7 +35,7 @@ export default function Signin() {
         },
         { withCredentials: true },
       );
-      dispatch(setUserData(result.data));
+      dispatch(setUserData(result.data.user ?? result.data));
     } catch (error) {
       setErr(error.response?.data?.message || "Something went wrong");
     } finally {
