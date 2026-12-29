@@ -17,7 +17,7 @@ export const uploadOnCloudinary = async (filePath) => {
     const result = await cloudinary.uploader.upload(filePath, {
       resource_type: "auto",
     });
-
+    console.log("Cloudinary result", result);
     if (fs.existsSync(filePath)) {
       fs.unlinkSync(filePath);
     }

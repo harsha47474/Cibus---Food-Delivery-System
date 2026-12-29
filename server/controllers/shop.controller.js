@@ -1,6 +1,28 @@
 import Shop from "../models/shop.model.js";
 import { uploadOnCloudinary } from "../utils/cloudinary.js";
 
+export const getMyShop = async (req, res) => {
+  try {
+    const shops = await Shop.find({ owner: req.userId }).populate("items");
+    return res.status(200).json(shops);
+  } catch (error) {
+    return res.status(500).json({ message: `Get shop error: ${error.message}` });
+  }
+};
+
+export const getShopsByCity = async (req, res) => {
+  try {
+    const { city } = req.query;
+    const filter = city
+      ? { city: { $regex: new RegExp(`^${city}$`, "i") } }
+      : {};
+    const shops = await Shop.find(filter).populate("items");
+    return res.status(200).json(shops);
+  } catch (error) {
+    return res.status(500).json({ message: `Get shops error: ${error.message}` });
+  }
+};
+
 export const createShop = async (req, res) => {
   try {
     const { name, city, state, address } = req.body;

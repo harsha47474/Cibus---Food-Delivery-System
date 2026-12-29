@@ -4,9 +4,11 @@ import { uploadOnCloudinary } from "../utils/cloudinary.js";
 
 export const addItem = async (req, res) => {
   try {
-    const { name, category, price, foodType } = req.body;
+    const { name, category, price, foodType, shopId } = req.body;
 
-    const shop = await Shop.findOne({ owner: req.userId });
+    const shop = shopId
+      ? await Shop.findOne({ _id: shopId, owner: req.userId })
+      : await Shop.findOne({ owner: req.userId });
     if (!shop) {
       return res.status(404).json({ message: "Shop not found for this owner" });
     }
