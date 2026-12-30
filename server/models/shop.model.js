@@ -27,6 +27,14 @@ const shopSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    location: {
+      lat: { type: Number },
+      lon: { type: Number },
+    },
+    rating: {
+      average: { type: Number, default: 0 },
+      count: { type: Number, default: 0 },
+    },
     items: [
       {
         type: mongoose.Schema.Types.ObjectId,
