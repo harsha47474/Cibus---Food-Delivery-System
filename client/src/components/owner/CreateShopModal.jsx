@@ -92,6 +92,10 @@ export default function CreateShopModal({
       formData.append("address", address);
       formData.append("city", city);
       formData.append("state", state);
+      if (coords) {
+        formData.append("lat", coords.lat);
+        formData.append("lon", coords.lon);
+      }
       if (image) {
         formData.append("image", image);
       }

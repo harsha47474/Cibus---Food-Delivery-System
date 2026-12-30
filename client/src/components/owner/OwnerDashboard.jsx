@@ -78,11 +78,11 @@ export default function OwnerDashboard() {
     filter === "all" ? items : items.filter((it) => it.foodType === filter);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 md:py-8">
+    <div className="mx-auto max-w-6xl px-4 py-4 md:py-5">
       {/* Top Bar: My Kitchens + Add New Shop */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-(--fg-color) md:text-3xl">
+          <h1 className="text-xl font-semibold tracking-tight text-(--fg-color) md:text-2xl">
             Your Kitchens
           </h1>
           <p className="text-xs text-(--fg-color)/60 md:text-sm">
@@ -165,8 +165,8 @@ export default function OwnerDashboard() {
 
           {/* Selected Shop Banner */}
           {selectedShop && (
-            <div className="mt-5 overflow-hidden rounded-2xl border border-(--border-color) bg-(--card-color) shadow-xs">
-              <div className="relative h-48 w-full md:h-64">
+            <div className="mt-4 overflow-hidden rounded-xl border border-(--border-color) bg-(--card-color) shadow-xs">
+              <div className="relative h-40 w-full md:h-52">
                 <img
                   src={selectedShop.image}
                   alt={selectedShop.name}
@@ -220,10 +220,10 @@ export default function OwnerDashboard() {
 
           {/* Menu Items Section */}
           {selectedShop && (
-            <div className="mt-8">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="mt-5">
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
                 <div>
-                  <h3 className="text-xl font-semibold text-(--fg-color)">
+                  <h3 className="text-base font-semibold text-(--fg-color) md:text-lg">
                     Menu Items
                   </h3>
                   <p className="text-xs text-(--fg-color)/60">
