@@ -1,6 +1,6 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { LayoutDashboard, Store, UtensilsCrossed, LogOut } from "lucide-react";
+import { LayoutDashboard, Store, UtensilsCrossed, ShoppingBag, LogOut } from "lucide-react";
 import { useLogoutMutation } from "../../app/api/baseApi";
 import { clearCredentials } from "../../features/auth/authSlice";
 
@@ -80,6 +80,10 @@ export default function OwnerLayout() {
               <NavLink to="/owner/restaurants" className={navClass}>
                 <Store size={16} />
                 My Restaurants
+              </NavLink>
+              <NavLink to="/owner/orders" className={navClass}>
+                <ShoppingBag size={16} />
+                Orders
               </NavLink>
             </div>
 

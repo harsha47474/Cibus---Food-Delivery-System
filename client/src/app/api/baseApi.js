@@ -178,6 +178,41 @@ export const baseApi = createApi({
       }),
       invalidatesTags: ["Menu"],
     }),
+    getRestaurantOrders: builder.query({
+      query: ({ restaurantId, status, from, to }) => {
+        const params = new URLSearchParams();
+        if (status) params.set("status", status);
+        if (from) params.set("from", from);
+        if (to) params.set("to", to);
+        const qs = params.toString();
+        return `/restaurants/${restaurantId}/orders${qs ? `?${qs}` : ""}`;
+      },
+      providesTags: ["Order"],
+    }),
+    getOwnerOrderById: builder.query({
+      query: (orderId) => `/orders/${orderId}`,
+      providesTags: (result, error, id) => [{ type: "Order", id }],
+    }),
+    acceptOrder: builder.mutation({
+      query: (orderId) => ({ url: `/orders/${orderId}/accept`, method: "PATCH" }),
+      invalidatesTags: ["Order"],
+    }),
+    rejectOrder: builder.mutation({
+      query: ({ orderId, reason }) => ({
+        url: `/orders/${orderId}/reject`,
+        method: "PATCH",
+        body: { reason },
+      }),
+      invalidatesTags: ["Order"],
+    }),
+    prepareOrder: builder.mutation({
+      query: (orderId) => ({ url: `/orders/${orderId}/prepare`, method: "PATCH" }),
+      invalidatesTags: ["Order"],
+    }),
+    readyOrder: builder.mutation({
+      query: (orderId) => ({ url: `/orders/${orderId}/ready`, method: "PATCH" }),
+      invalidatesTags: ["Order"],
+    }),
   }),
 });
 
@@ -198,4 +233,10 @@ export const {
   useUpdateMenuItemMutation,
   useToggleMenuItemAvailabilityMutation,
   useDeleteMenuItemMutation,
+  useGetRestaurantOrdersQuery,
+  useGetOwnerOrderByIdQuery,
+  useAcceptOrderMutation,
+  useRejectOrderMutation,
+  usePrepareOrderMutation,
+  useReadyOrderMutation,
 } = baseApi;

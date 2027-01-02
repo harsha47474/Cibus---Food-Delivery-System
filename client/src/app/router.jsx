@@ -15,6 +15,8 @@ import MyRestaurantsPage from "../portals/restaurant/MyRestaurantsPage";
 import RestaurantFormPage from "../portals/restaurant/RestaurantFormPage";
 import RestaurantDetailPage from "../portals/restaurant/RestaurantDetailPage";
 import MenuManagementPage from "../portals/restaurant/MenuManagementPage";
+import OwnerOrdersPage from "../portals/restaurant/OwnerOrdersPage";
+import OwnerOrderDetailPage from "../portals/restaurant/OwnerOrderDetailPage";
 import {
   setCredentials,
   clearCredentials,
@@ -179,6 +181,8 @@ export function AppRouter() {
             <Route path="restaurants/:id" element={<RestaurantDetailPage />} />
             <Route path="restaurants/:id/edit" element={<RestaurantFormPage />} />
             <Route path="menu" element={<MenuManagementPage />} />
+            <Route path="orders" element={<OwnerOrdersPage />} />
+            <Route path="orders/:orderId" element={<OwnerOrderDetailPage />} />
           </Route>
         </Route>
 
