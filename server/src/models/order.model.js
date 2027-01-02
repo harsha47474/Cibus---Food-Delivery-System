@@ -84,7 +84,6 @@ const orderSchema = new mongoose.Schema(
       subtotal: { type: Number, required: true, min: 0 },
       deliveryFee: { type: Number, required: true, min: 0 },
       tax: { type: Number, required: true, min: 0 },
-      discount: { type: Number, default: 0, min: 0 },
       total: { type: Number, required: true, min: 0 },
       currency: { type: String, default: "INR" },
     },
@@ -135,11 +134,6 @@ const orderSchema = new mongoose.Schema(
     statusHistory: {
       type: [statusHistorySchema],
       default: [],
-    },
-    couponId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Coupon",
-      default: null,
     },
   },
   { timestamps: true }
