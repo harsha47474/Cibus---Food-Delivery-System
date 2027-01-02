@@ -11,6 +11,7 @@ import { authorizeRoles } from "./middleware/authorize.js";
 import authRouter from "./modules/auth/auth.routes.js";
 import restaurantRouter from "./modules/restaurants/restaurant.routes.js";
 import menuRouter from "./modules/menu/menu.routes.js";
+import orderRouter from "./modules/orders/order.routes.js";
 
 const app = express();
 
@@ -52,6 +53,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authRouter);
 app.use("/api/restaurants", restaurantRouter);
 app.use("/api", menuRouter);
+app.use("/api", orderRouter);
 
 // Portal route-protection demonstration endpoints (Phase 3.3)
 app.get("/api/customer/ping", authenticate, authorizeRoles("CUSTOMER"), (req, res) => {
