@@ -7,6 +7,7 @@ import {
   useGetRestaurantByIdQuery,
   useUpdateRestaurantMutation,
 } from "../../app/api/baseApi";
+import LocationPickerMap from "../../shared/components/LocationPickerMap";
 
 export default function RestaurantFormPage() {
   const { id } = useParams();
@@ -230,6 +231,15 @@ export default function RestaurantFormPage() {
                 />
               </div>
             </div>
+
+            <LocationPickerMap
+              latitude={latitude}
+              longitude={longitude}
+              onChange={({ latitude: lat, longitude: lng }) => {
+                setLatitude(lat);
+                setLongitude(lng);
+              }}
+            />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>

@@ -82,6 +82,16 @@ export default function OwnerLayout() {
                 My Restaurants
               </NavLink>
             </div>
+
+            <div className="space-y-1">
+              <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-(--muted-text) mb-2">
+                Management
+              </p>
+              <NavLink to="/owner/menu" className={navClass}>
+                <UtensilsCrossed size={16} />
+                Menu
+              </NavLink>
+            </div>
           </div>
         </aside>
 

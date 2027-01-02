@@ -139,6 +139,45 @@ export const baseApi = createApi({
         { type: "Restaurant", id },
       ],
     }),
+    getRestaurantMenu: builder.query({
+      query: (restaurantId) => `/restaurants/${restaurantId}/menu`,
+      providesTags: (result, error, restaurantId) => [
+        { type: "Menu", id: restaurantId },
+      ],
+    }),
+    addMenuItem: builder.mutation({
+      query: ({ restaurantId, formData }) => ({
+        url: `/restaurants/${restaurantId}/menu`,
+        method: "POST",
+        body: formData,
+      }),
+      invalidatesTags: (result, error, { restaurantId }) => [
+        { type: "Menu", id: restaurantId },
+      ],
+    }),
+    updateMenuItem: builder.mutation({
+      query: ({ itemId, formData }) => ({
+        url: `/menu/${itemId}`,
+        method: "PATCH",
+        body: formData,
+      }),
+      invalidatesTags: ["Menu"],
+    }),
+    toggleMenuItemAvailability: builder.mutation({
+      query: ({ itemId, isAvailable }) => ({
+        url: `/menu/${itemId}/availability`,
+        method: "PATCH",
+        body: { isAvailable },
+      }),
+      invalidatesTags: ["Menu"],
+    }),
+    deleteMenuItem: builder.mutation({
+      query: (itemId) => ({
+        url: `/menu/${itemId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Menu"],
+    }),
   }),
 });
 
@@ -154,4 +193,9 @@ export const {
   useCreateRestaurantMutation,
   useUpdateRestaurantMutation,
   useToggleRestaurantPauseMutation,
+  useGetRestaurantMenuQuery,
+  useAddMenuItemMutation,
+  useUpdateMenuItemMutation,
+  useToggleMenuItemAvailabilityMutation,
+  useDeleteMenuItemMutation,
 } = baseApi;
